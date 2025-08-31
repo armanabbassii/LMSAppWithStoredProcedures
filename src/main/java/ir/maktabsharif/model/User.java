@@ -17,7 +17,6 @@ public class User extends BaseModel{
         this.username = username;
         this.password = password;
     }
-al
     public String getUsername() {
         return username;
     }

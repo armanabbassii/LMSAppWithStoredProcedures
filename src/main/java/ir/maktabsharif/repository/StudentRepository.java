@@ -38,8 +38,7 @@ public class StudentRepository {
     }
 
     public List<Student> getUsernamesAndPasswordWithContractor() {
-        List<Student> students = em.createNamedQuery(Student.FETCH_USERNAME_AND_PASSWORD_AND_STUDENT_CODE, Student.class).getResultList();
-        return students;
+        return em.createNamedQuery(Student.FETCH_USERNAME_AND_PASSWORD_AND_STUDENT_CODE, Student.class).getResultList();
     }
 
     public List<Student> searchStudent(String pattern) {
@@ -49,12 +48,14 @@ public class StudentRepository {
     }
 
     public Student findStudentByName(String username) {
-        // * for sql mot for jpql
-        // return this.em.createNativeQuery("select * from student",Student.class).getSingleResult();
-        return (Student) this.em.createNativeQuery("select * from student where username = :username", Student.class).setParameter("username", username).getSingleResult();
+        return this.em.createQuery("select s from Student s where s.username = :username", Student.class)
+                .setParameter("username", username)
+                .getSingleResult();
     }
-}
-//    public Student findWithStoredProcedure(String username){
-//        return (Student) this.em.createNamedStoredProcedureQuery("Student.SP");
+
+//    public Student findStudentByName(String username) {
+//        // * for sql mot for jpql
+//        // return this.em.createNativeQuery("select * from student",Student.class).getSingleResult();
+//        return (Student) this.em.createNativeQuery("select * from student where username = :username", Student.class).setParameter("username", username).getSingleResult();
 //    }
-//}
+}
